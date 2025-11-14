@@ -1094,6 +1094,12 @@ body.admin-page {
   border: 1px solid rgba(var(--color-info-rgb), var(--status-border-opacity));
 }
 
+.status-badge.status-paused {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.2);
+}
+
 .status-cancelled {
   background-color: rgba(var(--color-error-rgb), var(--status-bg-opacity));
   color: var(--color-error);
