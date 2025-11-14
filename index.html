@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Gathering Events</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>School Gatherings</h1>
+                <p>Track Events in Real-Time</p>
+            </div>
+            <a href="login.html" class="admin-link" title="Admin Panel">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a5 5 0 0 1 5 5c0 2.21-1.79 5-5 5s-5-2.79-5-5a5 5 0 0 1 5-5z"></path>
+                    <path d="M20 21a8 8 0 0 0-16 0"></path>
+                </svg>
+                <span>Admin</span>
+            </a>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="current">Current Event</button>
+            <button class="nav-btn" data-tab="upcoming">Upcoming Events</button>
+            <button class="nav-btn" data-tab="completed">Completed Events</button>
+        </nav>
+
+        <!-- Current Event Section -->
+        <section id="current" class="tab-content active">
+            <div class="section-header">
+                <h2>Currently Happening</h2>
+            </div>
+            <div id="currentEvent" class="event-container">
+                <div class="empty-state">
+                    <p>No events happening right now</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events Section -->
+        <section id="upcoming" class="tab-content">
+            <div class="section-header">
+                <h2>Upcoming Events</h2>
+            </div>
+            <div id="upcomingEvents" class="events-grid">
+                <div class="empty-state">
+                    <p>No upcoming events scheduled</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Completed Events Section -->
+        <section id="completed" class="tab-content">
+            <div class="section-header">
+                <h2>Completed Events</h2>
+            </div>
+            <div id="completedEvents" class="events-grid">
+                <div class="empty-state">
+                    <p>No completed events yet</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Card Template (hidden) -->
+        <template id="eventCardTemplate">
+            <div class="event-card">
+                <div class="event-header">
+                    <div>
+                        <h3 class="event-name"></h3>
+                        <span class="event-type"></span>
+                    </div>
+                    <span class="event-status"></span>
+                </div>
+                <div class="event-body">
+                    <div class="event-detail">
+                        <span class="detail-label">Start Time</span>
+                        <span class="detail-value event-start-time"></span>
+                    </div>
+                    <div class="event-detail">
+                        <span class="detail-label">Duration</span>
+                        <span class="detail-value event-duration"></span>
+                    </div>
+                    <div class="event-detail">
+                        <span class="detail-label">Time Elapsed</span>
+                        <span class="detail-value event-elapsed"></span>
+                    </div>
+                    <div class="event-detail">
+                        <span class="detail-label">Estimated End Time</span>
+                        <span class="detail-value event-end-time"></span>
+                    </div>
+                </div>
+                <div class="event-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="progress-text"></span>
+                </div>
+            </div>
+        </template>
+
+        <!-- Current Event Large Template (hidden) -->
+        <template id="currentEventTemplate">
+            <div class="current-event-card">
+                <div class="current-header">
+                    <h2 class="current-event-name"></h2>
+                    <span class="current-event-type"></span>
+                </div>
+                <div class="current-body">
+                    <div class="timer-section">
+                        <h3>Live Progress</h3>
+                        <div class="timer-display">
+                            <div class="timer-item">
+                                <span class="timer-value event-current-elapsed"></span>
+                                <span class="timer-label">Elapsed</span>
+                            </div>
+                            <span class="timer-separator">/</span>
+                            <div class="timer-item">
+                                <span class="timer-value event-current-duration"></span>
+                                <span class="timer-label">Total Duration</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="time-details">
+                        <div class="time-row">
+                            <span class="time-label">Started at</span>
+                            <span class="time-value event-current-start"></span>
+                        </div>
+                        <div class="time-row">
+                            <span class="time-label">Estimated End</span>
+                            <span class="time-value event-current-end"></span>
+                        </div>
+                        <div class="time-row">
+                            <span class="time-label">Remaining Time</span>
+                            <span class="time-value event-current-remaining"></span>
+                        </div>
+                    </div>
+                    <div class="live-progress">
+                        <div class="progress-bar-large">
+                            <div class="progress-fill-large"></div>
+                        </div>
+                        <div class="progress-percentage"></div>
+                    </div>
+                </div>
+                <div class="status-badge active-badge">
+                    <span class="pulse"></span>
+                    <span>LIVE EVENT</span>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Loading events...</p>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

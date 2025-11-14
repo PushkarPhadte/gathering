@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - School Gathering Events</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-page">
+    <div class="container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-content">
+                <h1>Event Management</h1>
+                <p>Manage School Gathering Events</p>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <span id="userEmail" style="color: var(--color-text-secondary); font-size: var(--font-size-sm);"></span>
+                <button id="logoutBtn" class="btn btn-secondary" style="padding: 8px 16px; font-size: var(--font-size-sm);">
+                    Logout
+                </button>
+                <a href="index.html" class="back-button">← Back to Events</a>
+            </div>
+        </header>
+
+        <!-- Admin Controls Section -->
+        <section class="admin-section">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Add New Event</h2>
+                    <p class="admin-card-subtitle">Create a new school gathering event</p>
+                </div>
+
+                <div class="admin-form">
+                    <div class="form-group">
+                        <label for="eventName" class="form-label">Event Name *</label>
+                        <input type="text" id="eventName" placeholder="e.g., Annual Sports Day" class="form-input"
+                            required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventType" class="form-label">Event Type *</label>
+                            <select id="eventType" class="form-input form-select" required>
+                                <option value="">Select Type</option>
+                                <option value="sports">Sports</option>
+                                <option value="academic">Academic</option>
+                                <option value="cultural">Cultural</option>
+                                <option value="social">Social</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventStatus" class="form-label">Initial Status *</label>
+                            <select id="eventStatus" class="form-input form-select" required>
+                                <option value="">Select Status</option>
+                                <option value="upcoming">Upcoming</option>
+                                <option value="ongoing">Ongoing</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventStart" class="form-label">Start Date & Time *</label>
+                            <input type="datetime-local" id="eventStart" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventDuration" class="form-label">Duration (minutes) *</label>
+                            <input type="number" id="eventDuration" placeholder="60" class="form-input" min="1"
+                                max="1440" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="addEventBtn" class="btn btn-primary">
+                            <span>+ Add Event</span>
+                        </button>
+                        <button id="resetFormBtn" class="btn btn-secondary">
+                            <span>Clear Form</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Management Section -->
+        <section class="admin-section">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Manage Events</h2>
+                    <p class="admin-card-subtitle">View, edit, and reorder existing events</p>
+                </div>
+
+                <div id="eventsList" class="events-management">
+                    <div class="empty-state">
+                        <p>No events created yet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Danger Zone Section -->
+        <section class="admin-section">
+            <div class="admin-card danger-zone">
+                <div class="admin-card-header">
+                    <h2>⚠️ Danger Zone</h2>
+                    <p class="admin-card-subtitle">Be careful with these actions</p>
+                </div>
+
+                <div class="danger-actions">
+                    <div class="danger-action">
+                        <div>
+                            <h3>Clear All Events</h3>
+                            <p>Delete all events from the database. This cannot be undone.</p>
+                        </div>
+                        <button id="clearEventsBtn" class="btn btn-danger">Clear All</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Event Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Event</h2>
+                <button class="modal-close" id="closeModalBtn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="editEventName" class="form-label">Event Name *</label>
+                    <input type="text" id="editEventName" class="form-input" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editEventType" class="form-label">Event Type *</label>
+                        <select id="editEventType" class="form-input form-select" required>
+                            <option value="sports">Sports</option>
+                            <option value="academic">Academic</option>
+                            <option value="cultural">Cultural</option>
+                            <option value="social">Social</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEventStatus" class="form-label">Status *</label>
+                        <select id="editEventStatus" class="form-input form-select" required>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editEventStart" class="form-label">Start Date & Time *</label>
+                        <input type="datetime-local" id="editEventStart" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEventDuration" class="form-label">Duration (minutes) *</label>
+                        <input type="number" id="editEventDuration" class="form-input" min="1" max="1440" required>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+                <button id="saveEditBtn" class="btn btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
